@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 // Mirrors the live site's primary nav, replicated in the footer (matches
 // sprayfoaminsurance.com footer structure exactly — STRUCTURE-NOTES.md).
@@ -42,6 +45,8 @@ const legal = [
 ];
 
 export default function Footer() {
+  // Josh: no phone number on /compliance360/ only.
+  const hidePhone = (usePathname() || '').replace(/\/+$/, '') === '/compliance360';
   return (
     <footer className="bg-background border-t border-primary/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -54,12 +59,14 @@ export default function Footer() {
             <p className="text-muted text-sm leading-relaxed mb-4">
               Specialized insurance solutions designed exclusively for spray polyurethane foam contractors.
             </p>
+            {!hidePhone && (
             <a
               href="tel:8449675247"
               className="text-primary font-semibold text-sm hover:text-accent transition-colors block mb-1"
             >
               844-967-5247
             </a>
+            )}
             <a
               href="mailto:Josh@sprayfoaminsurance.com"
               className="text-muted text-sm hover:text-primary transition-colors"

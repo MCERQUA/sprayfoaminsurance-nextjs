@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { ChevronDown, Menu, X, Phone, Mail, Facebook, Twitter, Instagram } from 'lucide-react';
 
@@ -83,12 +84,16 @@ function DropdownItem({ item }: { item: typeof mainNav[0] }) {
 }
 
 export default function Nav() {
+  const pathname = usePathname() || '';
+  // Josh: no phone number or call prompt on /compliance360/ only.
+  const hidePhone = pathname.replace(/\/+$/, '') === '/compliance360';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* Layer 1 — Top bar */}
+      {!hidePhone && (
       <div className="bg-[#2ea3f2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <a
@@ -99,6 +104,7 @@ export default function Nav() {
           </a>
         </div>
       </div>
+      )}
 
       {/* Layer 2 — Logo bar */}
       <div className="bg-[#f4f7fb] border-b border-black/6">
@@ -129,6 +135,7 @@ export default function Nav() {
                 <Mail className="w-4 h-4 text-[#2ea3f2]" />
                 <span>Josh@sprayfoaminsurance.com</span>
               </a>
+              {!hidePhone && (
               <a
                 href="tel:844-967-5247"
                 className="flex items-center gap-2 bg-[#2ea3f2] hover:bg-[#1a8fd4] text-white text-sm font-semibold px-4 py-2 rounded transition-colors"
@@ -136,6 +143,7 @@ export default function Nav() {
                 <Phone className="w-4 h-4" />
                 Call Us Now
               </a>
+              )}
               <Link
                 href="/quote/"
                 className="bg-transparent border border-[#2ea3f2] hover:bg-[#2ea3f2]/10 text-[#2ea3f2] text-sm font-semibold px-4 py-2 rounded transition-colors"
@@ -262,6 +270,7 @@ export default function Nav() {
               </div>
             ))}
             <div className="pt-4 flex flex-col gap-3">
+              {!hidePhone && (
               <a
                 href="tel:844-967-5247"
                 className="flex items-center justify-center gap-2 bg-[#2ea3f2] text-white text-sm font-bold py-3 rounded"
@@ -269,6 +278,7 @@ export default function Nav() {
                 <Phone className="w-4 h-4" />
                 Call 844-967-5247
               </a>
+              )}
               <Link
                 href="/quote/"
                 className="flex items-center justify-center bg-[#f59e0b] text-white text-sm font-bold py-3 rounded uppercase tracking-wide"
