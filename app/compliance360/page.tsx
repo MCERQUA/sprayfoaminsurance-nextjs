@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Phone, ArrowRight } from 'lucide-react';
+import { Mail, ArrowRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import CTABar from '@/components/CTABar';
 
 const BASE_URL = 'https://sprayfoaminsurance.com';
 const PAGE_URL = `${BASE_URL}/compliance360/`;
 const DESCRIPTION =
-  'Compliance360 for spray foam contractors: call to have a contractor’s insurance checked in two stages, a certificate of insurance check and a full policy review for exclusions. Open to any contractor, whether or not insured through us.';
+  'Compliance360 for spray foam contractors: email a contractor’s COI and policy to have the insurance checked in two stages, a certificate of insurance check and a full policy review for exclusions. Open to any contractor, whether or not insured through us.';
 
 export const metadata: Metadata = {
   title: 'Compliance360: Contractor Insurance Check',
@@ -68,15 +67,16 @@ export default function Compliance360Page() {
             the job calls for it, what the policy actually says.
           </p>
           <p className="font-label text-muted leading-relaxed mb-6">
-            This is open to any contractor, whether or not they are insured through us. Call and we
-            will take it from there.
+            This is open to any contractor, whether or not they are insured through us. Email us the certificate and the policy and we
+            will take it from there. There is nothing to upload on this page.
           </p>
           <a
-            href="tel:8449675247"
+            href="mailto:josh@contractorschoiceagency.com?subject=Compliance360%20COI%20%2B%20policy%20review&body=Hi%2C%20I%27d%20like%20a%20Compliance360%20review.%20I%20have%20attached%20the%20certificate%20of%20insurance%20(COI)%20and%20the%20policy.%0A%0AContractor%20name%3A%20%0A"
             className="primary-btn inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold font-label text-sm"
           >
-            <Phone className="w-4 h-4" /> Call 844-967-5247
+            <Mail className="w-4 h-4" /> Email your COI and policy
           </a>
+          <p className="font-label text-muted text-sm mt-3 break-words">Send to: <span className="text-text font-semibold">josh@contractorschoiceagency.com</span></p>
         </div>
       </section>
 
@@ -114,14 +114,18 @@ export default function Compliance360Page() {
 
       <section className="bg-background py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-headline text-2xl md:text-3xl font-bold text-text mb-4">Have this ready when you call</h2>
+          <h2 className="font-headline text-2xl md:text-3xl font-bold text-text mb-4">Have this ready when you email</h2>
           <ul className="list-disc pl-5 space-y-2 font-label text-muted">
             {ready.map((t) => (<li key={t}>{t}</li>))}
           </ul>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href="tel:8449675247" className="primary-btn inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold font-label text-sm">
-              <Phone className="w-4 h-4" /> 844-967-5247
-            </a>
+            <a
+            href="mailto:josh@contractorschoiceagency.com?subject=Compliance360%20COI%20%2B%20policy%20review&body=Hi%2C%20I%27d%20like%20a%20Compliance360%20review.%20I%20have%20attached%20the%20certificate%20of%20insurance%20(COI)%20and%20the%20policy.%0A%0AContractor%20name%3A%20%0A"
+            className="primary-btn inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold font-label text-sm"
+          >
+            <Mail className="w-4 h-4" /> Email your COI and policy
+          </a>
+            <span className="font-label text-muted text-sm sm:self-center break-words">josh@contractorschoiceagency.com</span>
             <Link href="/contact-us/" className="secondary-btn inline-flex items-center gap-2 px-7 py-3 rounded-full font-semibold font-label text-sm">
               Contact us <ArrowRight className="w-4 h-4" />
             </Link>
@@ -129,7 +133,6 @@ export default function Compliance360Page() {
         </div>
       </section>
 
-      <CTABar />
     </>
   );
 }
