@@ -87,7 +87,7 @@ export default function Compliance360Page() {
             Upload your COI and policy and we will review them. PDF, JPG or PNG, up to 8 MB per file.
           </p>
           <form
-            name="compliance360-upload"
+            name="coi-upload"
             method="POST"
             action="/compliance360/thanks/"
             encType="multipart/form-data"
@@ -95,7 +95,7 @@ export default function Compliance360Page() {
             data-netlify-honeypot="bot-field"
             className="space-y-5"
           >
-            <input type="hidden" name="form-name" value="compliance360-upload" />
+            <input type="hidden" name="form-name" value="coi-upload" />
             <p className="hidden">
               <label>Do not fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
             </p>

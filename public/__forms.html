@@ -11,7 +11,7 @@
     contact             → components/ContactForm.tsx       (/contact-us/)
     rig-quote           → components/RigQuoteForm.tsx      (/inland-marine/spray_foam_rig_insurance/)
     work-record         → app/spf-resources/work-record-form/page.tsx
-    compliance360-upload → app/compliance360/page.tsx (multipart file upload, plain HTML form)
+    coi-upload → app/compliance360/page.tsx (multipart file upload, plain HTML form)
 
   Delivery is Netlify Forms → netlify/functions/submission-created.js → the lead
   pipeline. There is deliberately NO client-side webhook fetch in any form; a
@@ -362,8 +362,8 @@
       <input type="text" name="source_site" />
       <input type="text" name="bot-field" />
     </form>
-    <form name="compliance360-upload" method="POST" enctype="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="compliance360-upload" />
+    <form name="coi-upload" method="POST" enctype="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="coi-upload" />
       <input type="text" name="bot-field" />
       <input type="text" name="name" />
       <input type="text" name="company" />
