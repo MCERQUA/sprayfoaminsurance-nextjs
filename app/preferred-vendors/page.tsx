@@ -34,21 +34,25 @@ export default function PreferredVendorsPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="font-headline text-2xl md:text-3xl font-bold text-text mb-2">{section.title}</h2>
             <p className="font-label text-muted mb-6">{section.intro}</p>
-            <ul className="space-y-4">
-              {VENDORS.filter((v) => v.category === section.id).map((v) => (
-                <li key={v.url} className="rounded-lg border border-primary/20 bg-background p-4">
-                  <a
-                    href={v.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-headline font-semibold text-text hover:text-primary break-words"
-                  >
-                    {v.name}
-                  </a>
-                  <p className="font-label text-muted text-sm mt-1">{v.description}</p>
-                </li>
-              ))}
-            </ul>
+            {VENDORS.filter((v) => v.category === section.id).length === 0 ? (
+              <p className="font-label text-muted text-sm">Vendors for this section are being added.</p>
+            ) : (
+              <ul className="space-y-4">
+                {VENDORS.filter((v) => v.category === section.id).map((v) => (
+                  <li key={v.url} className="rounded-lg border border-primary/20 bg-background p-4">
+                    <a
+                      href={v.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-headline font-semibold text-text hover:text-primary break-words"
+                    >
+                      {v.name}
+                    </a>
+                    <p className="font-label text-muted text-sm mt-1">{v.description}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       ))}

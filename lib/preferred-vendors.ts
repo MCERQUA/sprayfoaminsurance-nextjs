@@ -22,23 +22,10 @@ export const VENDOR_SECTIONS: { id: VendorCategory; title: string; intro: string
   { id: 'support', title: 'Equipment Tech Support', intro: 'Service, repair, parts and technical support.' },
 ];
 
+// NOTE: the page is intentionally NOT linked in the nav, footer or sitemap yet.
+// Add the nav link (components/Nav.tsx mainNav), footer link and sitemap entry
+// once vendors exist here.
 export const VENDORS: Vendor[] = [
-  // Suppliers
-  { name: 'Huntsman Building Solutions', url: 'https://huntsmanbuildingsolutions.com/', category: 'suppliers', description: 'Manufacturer of spray polyurethane foam insulation systems.' },
-  { name: 'NCFI Polyurethanes', url: 'https://ncfi.com/', category: 'suppliers', description: 'Manufacturer of polyurethane foam systems for insulation and other uses.' },
-  { name: 'SWD Urethane', url: 'https://swdurethane.com/', category: 'suppliers', description: 'Manufacturer of open-cell, closed-cell and roofing spray foam products.' },
-  { name: 'Gaco', url: 'https://gaco.com/', category: 'suppliers', description: 'Provider of roof coating, waterproofing and insulation systems.' },
-  { name: 'Carlisle PS', url: 'https://carlisleps.com/', category: 'suppliers', description: 'Polyurethane systems manufacturer.' },
-  { name: 'FSI Polyurethanes', url: 'https://fsi.co/', category: 'suppliers', description: 'Polyurethane systems house offering custom foam systems.' },
-
-  // Equipment manufacturers
-  { name: 'Graco', url: 'https://www.graco.com/us/en.html', category: 'manufacturers', description: 'Manufacturer of fluid handling and spray equipment.' },
-  { name: 'International Pump Manufacturing (IPM)', url: 'https://ipmpumps.com/', category: 'manufacturers', description: 'Manufacturer of polyurethane transfer pumps and systems.' },
-  { name: 'SprayWorks Equipment Group', url: 'https://sprayworksequipment.com/', category: 'manufacturers', description: 'Spray foam rigs, proportioners, spray guns, hoses and related equipment.' },
-
-  // Equipment tech support
-  { name: 'Graco Support', url: 'https://www.graco.com/us/en/support.html', category: 'support', description: 'Customer and technical product support from the equipment manufacturer.' },
-  { name: 'SprayWorks Equipment Services', url: 'https://sprayworksequipment.com/services/', category: 'support', description: 'Equipment repair, consultation and training services.' },
-  { name: 'Spray Foam Distributors of New England', url: 'https://www.sprayfoamsupply.com/', category: 'support', description: 'Spray foam material, equipment, parts, service and support.' },
-  { name: 'Spray Foam Parts', url: 'https://sprayfoamparts.com/', category: 'support', description: 'Parts and equipment for spray foam and polyurea work.' },
+  // Example (commented out so it never renders):
+  // { name: 'Example Vendor Co', url: 'https://example.com/', category: 'suppliers', description: 'One neutral line about what the company makes or does.' },
 ];
