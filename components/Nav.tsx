@@ -27,6 +27,7 @@ const mainNav = [
   { label: 'Services', href: '/services/', children: serviceLinks },
   { label: 'Resources', href: '/spf-resources/', children: resourceLinks },
   { label: 'Compliance360', href: '/compliance360/' },
+  { label: 'Preferred Vendors', href: '/preferred-vendors/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact Us', href: '/contact-us/' },

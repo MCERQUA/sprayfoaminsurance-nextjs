@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/about/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/about-us/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/compliance360/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${base}/preferred-vendors/`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${base}/vegas/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }
