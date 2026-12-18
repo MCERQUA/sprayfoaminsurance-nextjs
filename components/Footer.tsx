@@ -16,6 +16,7 @@ const navigate = [
   { label: 'Attic Insulation Certificate', href: '/attic-insulation-certificate' },
   { label: 'Work Record Form', href: '/spf-resources/work-record-form' },
   { label: 'InsulationCertificate.com', href: 'https://insulationcertificate.com' },
+  { label: 'Compliance360', href: '/compliance360' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Contact Us', href: '/contact-us' },

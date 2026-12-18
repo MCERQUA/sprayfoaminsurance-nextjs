@@ -39,6 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/2026/11/13/insulation-certificates-for-spray-foam-contractors/`, lastModified: post2026, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${base}/about/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/about-us/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${base}/compliance360/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/vegas/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }
