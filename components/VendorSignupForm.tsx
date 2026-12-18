@@ -99,10 +99,10 @@ export default function VendorSignupForm() {
         <input id="vs-phone" name="phone" type="tel" autoComplete="tel" className={inputCls} />
       </div>
       <div>
-        <label htmlFor="vs-intro" className={labelCls}>Brief introduction</label>
+        <label htmlFor="vs-desc" className={labelCls}>Brief introduction</label>
         <textarea
-          id="vs-intro"
-          name="introduction"
+          id="vs-desc"
+          name="description"
           rows={4}
           maxLength={MAX_INTRO}
           value={intro}
