@@ -68,7 +68,7 @@ export default function Compliance360Page() {
           </p>
           <p className="font-label text-muted leading-relaxed mb-6">
             This is open to any contractor, whether or not they are insured through us. Email us the certificate and the policy and we
-            will take it from there. There is nothing to upload on this page.
+            will take it from there. You can email them or upload them below.
           </p>
           <a
             href="mailto:josh@contractorschoiceagency.com?subject=Compliance360%20COI%20%2B%20policy%20review&body=Hi%2C%20I%27d%20like%20a%20Compliance360%20review.%20I%20have%20attached%20the%20certificate%20of%20insurance%20(COI)%20and%20the%20policy.%0A%0AContractor%20name%3A%20%0A"
@@ -77,6 +77,54 @@ export default function Compliance360Page() {
             <Mail className="w-4 h-4" /> Email your COI and policy
           </a>
           <p className="font-label text-muted text-sm mt-3 break-words">Send to: <span className="text-text font-semibold">josh@contractorschoiceagency.com</span></p>
+        </div>
+      </section>
+
+      <section id="upload" className="bg-surface border-y border-primary/10 py-12">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-headline text-2xl md:text-3xl font-bold text-text mb-3">Upload your COI and policy</h2>
+          <p className="font-label text-muted mb-6">
+            Upload your COI and policy and we will review them. PDF, JPG or PNG, up to 8 MB per file.
+          </p>
+          <form
+            name="compliance360-upload"
+            method="POST"
+            action="/compliance360/thanks/"
+            encType="multipart/form-data"
+            data-netlify="true"
+            data-netlify-honeypot="bot-field"
+            className="space-y-5"
+          >
+            <input type="hidden" name="form-name" value="compliance360-upload" />
+            <p className="hidden">
+              <label>Do not fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+            </p>
+            <div>
+              <label htmlFor="c360-name" className="block font-label font-semibold text-text mb-1">Your name</label>
+              <input id="c360-name" name="name" type="text" required autoComplete="name" className="w-full rounded-lg border border-primary/20 bg-background px-4 py-3 font-label text-text" />
+            </div>
+            <div>
+              <label htmlFor="c360-company" className="block font-label font-semibold text-text mb-1">Company</label>
+              <input id="c360-company" name="company" type="text" autoComplete="organization" className="w-full rounded-lg border border-primary/20 bg-background px-4 py-3 font-label text-text" />
+            </div>
+            <div>
+              <label htmlFor="c360-email" className="block font-label font-semibold text-text mb-1">Email</label>
+              <input id="c360-email" name="email" type="email" required autoComplete="email" className="w-full rounded-lg border border-primary/20 bg-background px-4 py-3 font-label text-text" />
+            </div>
+            <div>
+              <label htmlFor="c360-coi" className="block font-label font-semibold text-text mb-1">Certificate of insurance (COI)</label>
+              <input id="c360-coi" name="coi_file" type="file" required accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className="block w-full max-w-full font-label text-sm text-muted" />
+              <p className="font-label text-muted text-xs mt-1">PDF, JPG or PNG, up to 8 MB.</p>
+            </div>
+            <div>
+              <label htmlFor="c360-policy" className="block font-label font-semibold text-text mb-1">Policy</label>
+              <input id="c360-policy" name="policy_file" type="file" required accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className="block w-full max-w-full font-label text-sm text-muted" />
+              <p className="font-label text-muted text-xs mt-1">PDF, JPG or PNG, up to 8 MB. If the policy is larger, use the email button above.</p>
+            </div>
+            <button type="submit" className="primary-btn inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-semibold font-label text-sm w-full sm:w-auto">
+              Upload for review
+            </button>
+          </form>
         </div>
       </section>
 
