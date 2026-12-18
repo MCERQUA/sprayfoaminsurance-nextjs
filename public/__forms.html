@@ -12,6 +12,7 @@
     rig-quote           → components/RigQuoteForm.tsx      (/inland-marine/spray_foam_rig_insurance/)
     work-record         → app/spf-resources/work-record-form/page.tsx
     coi-upload → app/compliance360/page.tsx (multipart file upload, plain HTML form)
+    vendor-signup → components/VendorSignupForm.tsx (/preferred-vendors/, multipart file upload)
 
   Delivery is Netlify Forms → netlify/functions/submission-created.js → the lead
   pipeline. There is deliberately NO client-side webhook fetch in any form; a
@@ -370,6 +371,18 @@
       <input type="email" name="email" />
       <input type="file" name="coi_file" />
       <input type="file" name="policy_file" />
+    </form>
+    <form name="vendor-signup" method="POST" enctype="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="vendor-signup" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="company" />
+      <select name="category"><option value="Supplier">Supplier</option><option value="Equipment Manufacturer">Equipment Manufacturer</option><option value="Equipment Tech Support">Equipment Tech Support</option></select>
+      <input type="file" name="logo" />
+      <input type="url" name="website" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <textarea name="introduction"></textarea>
     </form>
   </body>
 </html>

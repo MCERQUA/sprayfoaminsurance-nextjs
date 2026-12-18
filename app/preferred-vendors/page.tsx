@@ -3,6 +3,7 @@ import PageHero from '@/components/PageHero';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { VENDORS, VENDOR_SECTIONS } from '@/lib/preferred-vendors';
 import { OG_IMAGES } from '@/lib/seo';
+import VendorSignupForm from '@/components/VendorSignupForm';
 
 const BASE_URL = 'https://sprayfoaminsurance.com';
 const PAGE_URL = `${BASE_URL}/preferred-vendors/`;
@@ -56,6 +57,16 @@ export default function PreferredVendorsPage() {
           </div>
         </section>
       ))}
+
+      <section id="add-your-company" className="bg-surface border-y border-primary/10 py-12">
+        <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-headline text-2xl md:text-3xl font-bold text-text mb-3">Add your company</h2>
+          <p className="font-label text-muted mb-6">
+            Tell us about your company and add a logo, website link, email, phone number and a brief introduction. Submissions are reviewed before listing.
+          </p>
+          <VendorSignupForm />
+        </div>
+      </section>
 
       <section className="bg-background py-8">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
