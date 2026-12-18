@@ -11,6 +11,7 @@
     contact             → components/ContactForm.tsx       (/contact-us/)
     rig-quote           → components/RigQuoteForm.tsx      (/inland-marine/spray_foam_rig_insurance/)
     work-record         → app/spf-resources/work-record-form/page.tsx
+    compliance360-upload → components/Compliance360UploadForm.tsx (/compliance360/, multipart, 8 MB)
     compliance360-upload → app/compliance360/page.tsx (multipart file upload, plain HTML form)
 
   Delivery is Netlify Forms → netlify/functions/submission-created.js → the lead
@@ -370,6 +371,16 @@
       <input type="email" name="email" />
       <input type="file" name="coi_file" />
       <input type="file" name="policy_file" />
+    </form>
+    <form name="compliance360-upload" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="company" />
+      <input type="email" name="email" />
+      <input type="file" name="coi_file" accept=".pdf,.jpg,.jpeg,.png" />
+      <input type="file" name="policy_file" accept=".pdf,.jpg,.jpeg,.png" />
+      <input type="text" name="form_type" />
+      <input type="text" name="source_site" />
+      <input type="text" name="bot-field" />
     </form>
   </body>
 </html>

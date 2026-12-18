@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Mail, ArrowRight } from 'lucide-react';
 import PageHero from '@/components/PageHero';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import Compliance360UploadForm from '@/components/Compliance360UploadForm';
 
 const BASE_URL = 'https://sprayfoaminsurance.com';
 const PAGE_URL = `${BASE_URL}/compliance360/`;
@@ -125,6 +126,13 @@ export default function Compliance360Page() {
               Upload for review
             </button>
           </form>
+        </div>
+      </section>
+
+      <section id="upload" className="bg-background py-12">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-headline text-2xl md:text-3xl font-bold text-text mb-4">Upload your COI and policy</h2>
+          <Compliance360UploadForm />
         </div>
       </section>
 
