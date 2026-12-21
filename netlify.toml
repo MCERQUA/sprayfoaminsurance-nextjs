@@ -18,6 +18,18 @@
   force = true
 
 [[redirects]]
+  from = "/services/mechanic-insurance"
+  to = "/services/garage-liability"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/mechanic-insurance/"
+  to = "/services/garage-liability/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/services/safety-and-compliance-support/"
   to = "/safety-and-compliance-support/"
   status = 301

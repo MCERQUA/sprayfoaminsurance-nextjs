@@ -48,9 +48,9 @@ export default function GarageKeepersPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <ServiceCard
               icon={Wrench}
-              title="Mechanic Insurance"
-              description="Liability coverage for a repair or mechanic operation — shop liability for contractors who also run a garage or repair shop."
-              href="/services/mechanic-insurance"
+              title="Garage Liability"
+              description="Liability coverage for a garage or repair shop operation — the shop's own liability for its business."
+              href="/services/garage-liability"
             />
             <ServiceCard
               icon={Shield}
@@ -83,8 +83,9 @@ export default function GarageKeepersPage() {
             <h3 className="font-headline font-bold text-text mb-2">Who it is for</h3>
             <p className="text-muted font-label text-sm leading-relaxed">
               Garage Keepers is for a contractor who runs a shop or garage and takes in customer vehicles or
-              equipment. If you also need liability coverage for the repair or mechanic operation itself, see
-              Mechanic Insurance — liability coverage for a repair or mechanic operation (shop liability).
+              equipment. If you also need liability coverage for the garage or repair operation itself, see
+              Garage Liability Insurance — the shop&apos;s own liability for its garage or repair operation.
+              The two are sold together and often confused.
             </p>
           </GlassCard>
         </div>

@@ -32,16 +32,28 @@ const topServices = [
     href: '/services/commercial-auto',
   },
   {
-    title: 'Mechanic Insurance',
+    title: 'Garage Liability',
     description:
-      "Liability coverage for a repair or mechanic operation — shop liability. If you also run a garage or repair shop, Mechanic Insurance covers that repair operation.",
-    href: '/services/mechanic-insurance',
+      "Liability coverage for a garage or repair shop operation — the shop's own liability for its business. For contractors who also run a garage or repair shop.",
+    href: '/services/garage-liability',
   },
   {
     title: 'Garage Keepers',
     description:
       "Covers a customer's vehicles or equipment while they are in your care, custody or control. For contractors who run a shop or garage and may hold customer vehicles or equipment.",
     href: '/services/garage-keepers',
+  },
+  {
+    title: 'Truck Bed Liner Insurance',
+    description:
+      'Truck Bed Liner Insurance is liability coverage for contractors who spray on truck bed liners — polyurea and polyurethane coating applied to pickup truck beds.',
+    href: '/services/truck-bed-liner-insurance',
+  },
+  {
+    title: 'RV Roof Coating Insurance',
+    description:
+      'RV Roof Coating Insurance is liability coverage for contractors who apply spray-on roof coatings to RVs and trailers.',
+    href: '/services/rv-roof-coating-insurance',
   },
 ];
 
