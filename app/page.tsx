@@ -30,7 +30,7 @@ export default function HomePage() {
           className="relative min-h-screen flex items-center overflow-hidden"
           style={{ background: 'linear-gradient(135deg, #f4f7fb 0%, #ffffff 55%, #eaf4fd 100%)' }}
         >
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-44 pb-32 md:pt-52 w-full">
           <div className="max-w-3xl">
             <div className="hero-badge inline-flex items-center gap-2 border border-primary/40 bg-primary/10 rounded-full px-4 py-1.5 mb-7">
               <span className="label-text text-primary font-label text-xs tracking-widest">
@@ -307,7 +307,7 @@ export default function HomePage() {
         />
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{ background: 'linear-gradient(90deg, #f4f7fb 0%, rgba(244,247,251,0.90) 45%, rgba(244,247,251,0.72) 100%)' }}
+          style={{ background: 'linear-gradient(90deg, #f4f7fb 0%, rgba(244,247,251,0.94) 45%, rgba(244,247,251,0.90) 100%)' }}
         />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-14">
@@ -352,13 +352,13 @@ export default function HomePage() {
             ].map(({ icon: Icon, title, desc, color, bg }) => (
               <div
                 key={title}
-                className="bg-white/5 backdrop-blur border border-black/6 rounded-2xl p-6 hover:bg-primary/10 hover:border-black/10 transition-all hover:-translate-y-1"
+                className="bg-white border border-black/10 rounded-2xl p-6 hover:bg-[#f4f7fb] hover:border-black/10 transition-all hover:-translate-y-1"
               >
                 <div className={`w-12 h-12 rounded-full ${bg} flex items-center justify-center mb-5`}>
                   <Icon className={`w-6 h-6 ${color}`} />
                 </div>
                 <h3 className="font-headline font-semibold text-text text-lg mb-3">{title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
