@@ -69,7 +69,7 @@ export default function WhoWeServe() {
           <h2 className="font-headline font-bold text-3xl sm:text-4xl text-text mb-4">
             Built for Every Spray Foam Operation
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-base leading-relaxed">
+          <p className="text-gray-600 max-w-2xl mx-auto text-base leading-relaxed">
             From a one-rig residential crew to a multi-state commercial operation — we write coverage
             that fits your specific work, not a generic contractor template.
           </p>
@@ -90,7 +90,7 @@ export default function WhoWeServe() {
               <h3 className="font-headline font-semibold text-text text-lg mb-3 group-hover:text-[#2ea3f2] transition-colors">
                 {title}
               </h3>
-              <p className="text-gray-400 text-sm leading-relaxed flex-1">{description}</p>
+              <p className="text-gray-600 text-sm leading-relaxed flex-1">{description}</p>
             </div>
           ))}
         </div>

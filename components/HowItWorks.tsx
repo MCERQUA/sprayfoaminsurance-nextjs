@@ -56,7 +56,7 @@ export default function HowItWorks() {
           <h2 className="font-headline font-bold text-3xl sm:text-4xl text-text">
             Insured in 3 Easy Steps
           </h2>
-          <p className="text-gray-400 mt-4 text-base leading-relaxed">
+          <p className="text-gray-600 mt-4 text-base leading-relaxed">
             From your first call to holding your COI — most contractors are fully covered the
             same day.
           </p>
@@ -96,14 +96,14 @@ export default function HowItWorks() {
                 <h3 className="font-headline font-semibold text-text text-xl mb-3">
                   {step.title}
                 </h3>
-                <p className="text-gray-400 text-[15px] leading-relaxed">{step.description}</p>
+                <p className="text-gray-600 text-[15px] leading-relaxed">{step.description}</p>
               </div>
             </li>
           ))}
         </ol>
 
         <div className="mt-16 flex flex-col items-start gap-4 border-t border-black/6 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-600 text-sm">
             Most contractors finish step one in under five minutes.
           </p>
           <Link

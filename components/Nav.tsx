@@ -247,7 +247,7 @@ export default function Nav() {
                             <Link
                               key={child.href}
                               href={child.href}
-                              className="block py-2 text-sm text-gray-400 hover:text-[#2ea3f2] transition-colors"
+                              className="block py-2 text-sm text-gray-600 hover:text-[#2ea3f2] transition-colors"
                               onClick={() => setMobileOpen(false)}
                               {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                             >

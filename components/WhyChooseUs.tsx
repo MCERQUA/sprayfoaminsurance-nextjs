@@ -91,7 +91,7 @@ export default function WhyChooseUs() {
           <h2 className="font-headline font-bold text-3xl sm:text-4xl text-text mb-4">
             Why Choose Us?
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-base leading-relaxed">
+          <p className="text-gray-600 max-w-2xl mx-auto text-base leading-relaxed">
             Any broker can sell you a policy. We built our entire practice around one industry —
             so your coverage actually works when it matters.
           </p>
@@ -120,7 +120,7 @@ export default function WhyChooseUs() {
               <h3 className="font-headline font-semibold text-text text-lg mb-3 group-hover:text-[#2ea3f2] transition-colors">
                 {title}
               </h3>
-              <p className="text-gray-400 text-sm leading-relaxed flex-1">{description}</p>
+              <p className="text-gray-600 text-sm leading-relaxed flex-1">{description}</p>
             </div>
           ))}
         </div>
@@ -145,7 +145,7 @@ export default function WhyChooseUs() {
               <h3 className="font-headline font-semibold text-text text-lg mb-3 group-hover:text-[#2ea3f2] transition-colors">
                 {title}
               </h3>
-              <p className="text-gray-400 text-sm leading-relaxed flex-1">{description}</p>
+              <p className="text-gray-600 text-sm leading-relaxed flex-1">{description}</p>
             </div>
           ))}
         </div>

@@ -77,7 +77,7 @@ export default function SameDayCOI() {
                   <h3 className="font-headline font-semibold text-text text-base mb-1">
                     {headline}
                   </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{body}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{body}</p>
                 </div>
               </div>
             ))}

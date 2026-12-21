@@ -172,7 +172,7 @@ export default function QuoteFormSection() {
               Get Coverage Built for{' '}
               <span className="blue-gradient-text">Spray Foam Pros</span>
             </h2>
-            <p className="text-gray-400 text-base mb-10 leading-relaxed max-w-md">
+            <p className="text-gray-600 text-base mb-10 leading-relaxed max-w-md">
               Fill out the form and a spray-foam insurance specialist will reach out within
               one business day — no pushy sales calls, just straight answers.
             </p>
@@ -197,7 +197,7 @@ export default function QuoteFormSection() {
               <div className="flex flex-col items-center text-center py-8 gap-4">
                 <CheckCircle className="w-14 h-14 text-[#29c4a9]" />
                 <h3 className="font-headline text-xl font-bold text-text">You&apos;re all set!</h3>
-                <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
+                <p className="text-gray-600 text-sm leading-relaxed max-w-xs">
                   Thanks — we&apos;ll review your request and reach out within{' '}
                   <span className="text-[#2ea3f2] font-semibold">1 business day</span>.
                 </p>
@@ -232,7 +232,7 @@ export default function QuoteFormSection() {
                 <div className="grid sm:grid-cols-2 gap-4 mb-4">
                   {/* Full Name */}
                   <div>
-                    <label htmlFor="qf-name" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-name" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Full Name <span className="text-[#f59e0b]">*</span>
                     </label>
                     <input
@@ -250,7 +250,7 @@ export default function QuoteFormSection() {
 
                   {/* Business Name */}
                   <div>
-                    <label htmlFor="qf-businessName" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-businessName" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Business Name <span className="text-[#f59e0b]">*</span>
                     </label>
                     <input
@@ -268,7 +268,7 @@ export default function QuoteFormSection() {
 
                   {/* Email */}
                   <div>
-                    <label htmlFor="qf-email" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-email" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Email <span className="text-[#f59e0b]">*</span>
                     </label>
                     <input
@@ -286,7 +286,7 @@ export default function QuoteFormSection() {
 
                   {/* Phone */}
                   <div>
-                    <label htmlFor="qf-phone" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-phone" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Phone <span className="text-[#f59e0b]">*</span>
                     </label>
                     <input
@@ -305,7 +305,7 @@ export default function QuoteFormSection() {
 
                 {/* State */}
                 <div className="mb-4">
-                  <label htmlFor="qf-state" className="block text-xs font-medium text-gray-400 mb-1.5">
+                  <label htmlFor="qf-state" className="block text-xs font-medium text-gray-600 mb-1.5">
                     State <span className="text-[#f59e0b]">*</span>
                   </label>
                   <select
@@ -325,7 +325,7 @@ export default function QuoteFormSection() {
 
                 {/* Coverage checkboxes */}
                 <fieldset className="mb-4">
-                  <legend className="block text-xs font-medium text-gray-400 mb-2.5">
+                  <legend className="block text-xs font-medium text-gray-600 mb-2.5">
                     Coverage Needed <span className="text-[#f59e0b]">*</span>
                   </legend>
                   <div className="grid grid-cols-2 gap-y-2 gap-x-4">
@@ -340,7 +340,7 @@ export default function QuoteFormSection() {
                           onChange={handleCoverage}
                           className="w-4 h-4 rounded border-[#2ea3f2]/30 bg-[#f4f7fb] accent-[#2ea3f2] cursor-pointer"
                         />
-                        <span className="text-xs text-gray-400 group-hover:text-gray-200 transition-colors">
+                        <span className="text-xs text-gray-600 group-hover:text-gray-600 transition-colors">
                           {label}
                         </span>
                       </label>
@@ -350,7 +350,7 @@ export default function QuoteFormSection() {
 
                 {/* Message */}
                 <div className="mb-6">
-                  <label htmlFor="qf-message" className="block text-xs font-medium text-gray-400 mb-1.5">
+                  <label htmlFor="qf-message" className="block text-xs font-medium text-gray-600 mb-1.5">
                     Additional Details <span className="text-gray-600">(optional)</span>
                   </label>
                   <textarea
@@ -367,7 +367,7 @@ export default function QuoteFormSection() {
                 {/* Coverage-block fields (optional) */}
                 <div className="grid sm:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <label htmlFor="qf-effective_date" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-effective_date" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Requested Coverage Start Date
                     </label>
                     <input
@@ -380,7 +380,7 @@ export default function QuoteFormSection() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="qf-limits_requested" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-limits_requested" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Liability Limits Wanted
                     </label>
                     <select
@@ -398,7 +398,7 @@ export default function QuoteFormSection() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="qf-years_in_business" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-years_in_business" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Years in Business
                     </label>
                     <input
@@ -411,7 +411,7 @@ export default function QuoteFormSection() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="qf-gross_revenue" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-gross_revenue" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Annual Gross Revenue
                     </label>
                     <input
@@ -425,7 +425,7 @@ export default function QuoteFormSection() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="qf-current_carrier" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-current_carrier" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Current or Most Recent Insurance Carrier
                     </label>
                     <input
@@ -438,7 +438,7 @@ export default function QuoteFormSection() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="qf-losses_3yr_count" className="block text-xs font-medium text-gray-400 mb-1.5">
+                    <label htmlFor="qf-losses_3yr_count" className="block text-xs font-medium text-gray-600 mb-1.5">
                       Claims in the Last 3 Years
                     </label>
                     <input
@@ -452,7 +452,7 @@ export default function QuoteFormSection() {
                   </div>
                 </div>
                 <div className="mb-6">
-                  <label htmlFor="qf-losses_3yr_details" className="block text-xs font-medium text-gray-400 mb-1.5">
+                  <label htmlFor="qf-losses_3yr_details" className="block text-xs font-medium text-gray-600 mb-1.5">
                     Claim Details: Dates, What Happened, Amounts
                   </label>
                   <textarea

@@ -104,7 +104,7 @@ export default function HomePage() {
           <div className="text-center mb-12">
             <span className="label-text text-[#29c4a9] font-label text-sm block mb-3">Comprehensive Protection</span>
             <h2 className="font-headline font-bold text-3xl sm:text-4xl text-text">Core Coverages</h2>
-            <p className="text-gray-400 mt-3 max-w-xl mx-auto">Every policy is built around the unique risks of the spray foam industry.</p>
+            <p className="text-gray-600 mt-3 max-w-xl mx-auto">Every policy is built around the unique risks of the spray foam industry.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
@@ -172,7 +172,7 @@ export default function HomePage() {
                   <Icon className={`w-5 h-5 ${color}`} />
                 </div>
                 <h3 className="font-headline font-semibold text-text text-lg mb-2 group-hover:text-[#2ea3f2] transition-colors">{title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
                 <div className={`mt-4 flex items-center gap-1 text-sm font-semibold ${color} opacity-0 group-hover:opacity-100 transition-opacity`}>
                   Learn more <ArrowRight className="w-4 h-4" />
                 </div>
@@ -227,7 +227,7 @@ export default function HomePage() {
                 Your Industry&apos;s<br />
                 <span className="blue-gradient-text">Trusted Ally</span>
               </h2>
-              <p className="text-gray-400 text-base leading-relaxed mb-8">
+              <p className="text-gray-600 text-base leading-relaxed mb-8">
                 We don&apos;t just offer insurance — we understand the spray foam industry inside out. With years of experience, we&apos;ve gained a distinct advantage in serving your needs.
               </p>
               <ul className="space-y-4">

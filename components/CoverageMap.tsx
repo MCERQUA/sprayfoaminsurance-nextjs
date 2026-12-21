@@ -59,7 +59,7 @@ export default function CoverageMap() {
             Coverage in{' '}
             <span className="blue-gradient-text">All 50 States</span>
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-base leading-relaxed">
+          <p className="text-gray-600 max-w-2xl mx-auto text-base leading-relaxed">
             Licensed to write spray foam contractor insurance in all 50 states. Whether you operate
             in one state or cross borders for every job, we handle multi-state certificates,
             state-specific licensing requirements, and GC endorsements without the runaround.
@@ -79,7 +79,7 @@ export default function CoverageMap() {
               <div className={`font-headline font-bold text-2xl sm:text-3xl ${color} leading-none mb-1`}>
                 {value}
               </div>
-              <div className="label-text font-label text-gray-400 text-xs">{label}</div>
+              <div className="label-text font-label text-gray-600 text-xs">{label}</div>
             </div>
           ))}
         </div>
@@ -89,7 +89,7 @@ export default function CoverageMap() {
 
         {/* State chips section */}
         <div className="text-center mb-7">
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-600 text-sm">
             Authorized to write spray foam insurance in every U.S. state — no exceptions.
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function CoverageMap() {
           {STATES.map((state) => (
             <span
               key={state}
-              className="inline-flex items-center px-3 py-1.5 rounded-lg border border-[#2ea3f2]/20 bg-[#2ea3f2]/5 text-gray-400 text-xs font-headline font-semibold tracking-wide hover:border-[#2ea3f2]/50 hover:text-[#2ea3f2] hover:bg-[#2ea3f2]/10 transition-all cursor-default select-none"
+              className="inline-flex items-center px-3 py-1.5 rounded-lg border border-[#2ea3f2]/20 bg-[#2ea3f2]/5 text-gray-600 text-xs font-headline font-semibold tracking-wide hover:border-[#2ea3f2]/50 hover:text-[#2ea3f2] hover:bg-[#2ea3f2]/10 transition-all cursor-default select-none"
             >
               {state}
             </span>
@@ -115,7 +115,7 @@ export default function CoverageMap() {
               <p className="font-headline font-bold text-text text-xl mb-1">
                 Working in multiple states?
               </p>
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-600 text-sm">
                 We issue multi-state COIs and handle licensing requirements across all jurisdictions — one call, one policy, zero gaps.
               </p>
             </div>
