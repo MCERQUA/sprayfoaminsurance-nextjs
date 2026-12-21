@@ -31,6 +31,18 @@ const topServices = [
       "Your business relies on wheels, and so do we. Our Commercial Auto Insurance ensures your vehicles stay on the road, so you can focus on what matters most—serving your clients. Explore how we can drive your success with tailored coverage.",
     href: '/services/commercial-auto',
   },
+  {
+    title: 'Mechanic Insurance',
+    description:
+      "Liability coverage for a repair or mechanic operation — shop liability. If you also run a garage or repair shop, Mechanic Insurance covers that repair operation.",
+    href: '/services/mechanic-insurance',
+  },
+  {
+    title: 'Garage Keepers',
+    description:
+      "Covers a customer's vehicles or equipment while they are in your care, custody or control. For contractors who run a shop or garage and may hold customer vehicles or equipment.",
+    href: '/services/garage-keepers',
+  },
 ];
 
 const comprehensiveItems = [

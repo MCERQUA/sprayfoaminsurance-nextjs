@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/services/environmental-liability/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/services/surety-bonds/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/services/workers-compensation-insurance-for-spray-foam-contractors/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/services/mechanic-insurance/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/services/garage-keepers/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/inland-marine/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/inland-marine/spray_foam_rig_insurance/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/spf-resources/`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
