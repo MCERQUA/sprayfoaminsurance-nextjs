@@ -10,6 +10,8 @@ const serviceLinks = [
   { label: 'General Liability Insurance', href: '/services/general-liability-insurance/' },
   { label: 'Inland Marine', href: '/inland-marine/spray_foam_rig_insurance/' },
   { label: 'Commercial Auto', href: '/services/commercial-auto/' },
+  { label: 'Mechanic Insurance', href: '/services/mechanic-insurance/' },
+  { label: 'Garage Keepers', href: '/services/garage-keepers/' },
   { label: 'Surety Bonds', href: '/services/surety-bonds/' },
   { label: 'Environmental Liability', href: '/services/environmental-liability/' },
   { label: 'Safety and Compliance', href: '/safety-and-compliance-support/' },
