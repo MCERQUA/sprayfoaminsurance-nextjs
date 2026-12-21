@@ -25,26 +25,38 @@ export default function HomePage() {
       {/* Global Organization/WebSite JSON-LD lives in layout (components/JsonLd.tsx).
           The homepage FAQ emits its own FAQPage schema via FAQSection. */}
 
-      {/* ─── SECTION 1: HERO (background video removed 2026-11-14 — now a small embed below, josh-sms request) ─── */}
+      {/* ─── SECTION 1: HERO — full-bleed poster background (hero-poster.webp) with dark scrim ─── */}
       <section
           className="relative min-h-screen flex items-center overflow-hidden"
           style={{ background: 'linear-gradient(135deg, #f4f7fb 0%, #ffffff 55%, #eaf4fd 100%)' }}
         >
+        <Image
+          src="/assets/images/hero-poster.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Scrim tuned to the poster so every hero text element clears WCAG AA over the
+            brightest parts of the image (glow + gun highlights). */}
+        <div className="absolute inset-0 bg-black/70" />
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-44 pb-32 md:pt-52 w-full">
           <div className="max-w-3xl">
-            <div className="hero-badge inline-flex items-center gap-2 border border-primary/40 bg-primary/10 rounded-full px-4 py-1.5 mb-7">
-              <span className="label-text text-primary font-label text-xs tracking-widest">
+            <div className="hero-badge inline-flex items-center gap-2 border border-white/25 bg-white/10 rounded-full px-4 py-1.5 mb-7">
+              <span className="label-text text-white font-label text-xs tracking-widest">
                 SPECIALIZED INSURANCE FOR SPRAY FOAM CONTRACTORS
               </span>
             </div>
 
             <h1 className="hero-headline font-headline font-bold leading-tight mb-6">
-              <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-text">
+              <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-white">
                 Spray Foam Insurance
               </span>
             </h1>
 
-            <p className="hero-sub text-muted font-body text-lg sm:text-xl mb-10 max-w-2xl leading-relaxed">
+            <p className="hero-sub text-white/80 font-body text-lg sm:text-xl mb-10 max-w-2xl leading-relaxed">
               Supporting Your Success, Beyond the Policy
             </p>
 
@@ -58,48 +70,27 @@ export default function HomePage() {
               </Link>
               <a
                 href="tel:844-967-5247"
-                className="inline-flex items-center gap-2 border-2 border-black/20 hover:border-primary text-text font-headline font-bold px-8 py-3.5 rounded text-base transition-all hover:bg-primary/10"
+                className="inline-flex items-center gap-2 border-2 border-white/25 hover:border-primary text-white font-headline font-bold px-8 py-3.5 rounded text-base transition-all hover:bg-white/10"
               >
                 <Phone className="w-5 h-5" />
                 Call 844-967-5247
               </a>
             </div>
 
-            <div className="hero-stats grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-black/6 pt-8">
+            <div className="hero-stats grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/15 pt-8">
               {[
                 { value: '298', label: 'Active Contractor Clients' },
                 { value: '50', label: 'States Covered' },
                 { value: 'A-Rated', label: 'Carrier Partners' },
               ].map(({ value, label }) => (
                 <div key={label} className="text-center sm:text-left">
-                  <div className="text-2xl sm:text-3xl font-headline font-bold blue-gradient-text leading-none mb-1">
+                  <div className="text-2xl sm:text-3xl font-headline font-bold text-white leading-none mb-1">
                     {value}
                   </div>
-                  <div className="text-gray-400 text-xs font-label label-text">{label}</div>
+                  <div className="text-white/70 text-xs font-label label-text">{label}</div>
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Hero video — small contained embed, moved out of the hero background per
-            Josh's request (josh-sms, 2026-11-13): no longer a full-bleed background,
-            now a small box below the hero / Sign Up Now area ─── */}
-      <section className="py-10 bg-[#f4f7fb]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center sm:justify-start">
-          <div className="w-full max-w-xs sm:max-w-sm rounded-xl overflow-hidden shadow-lg border border-black/10">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/assets/images/hero-poster.webp"
-              className="w-full h-auto block"
-            >
-              <source src="/assets/videos/hero.webm" type="video/webm" />
-              <source src="/assets/videos/hero.mp4" type="video/mp4" />
-            </video>
           </div>
         </div>
       </section>
