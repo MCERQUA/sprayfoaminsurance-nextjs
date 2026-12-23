@@ -9,6 +9,28 @@ import { PARTIAL_MESSAGE, statusFields } from '@/lib/quotePartial';
 // ---- partial-save rollout (host mail 2026-12-23-036, josh-sms mails 038/042/044) ----
 // Sensitive keys: never saved to the device draft, never sent in a partial (host rule).
 const SENSITIVE_KEYS = ['fein'];
+// Empty-draft guard v2 (josh-sms 124/125). True when the draft holds at least ONE real
+// answer. This lineage has NO preselected defaults (EMPTY_FORM is all-empty), so unlike
+// the shared wizard's coverageTypes check the only fake "answer" is emptiness itself -
+// but the check must look INSIDE the three nested maps (yn / ynExplain / generalDetails):
+// a visitor whose only progress is answering underwriting questions holds real answers
+// the flat scan would miss. ONE predicate for the save path (never store a draft with no
+// real answer) and the read path (an all-empty draft already on the device, stored before
+// this guard, never brings the resume prompt back).
+function draftHasRealAnswer(data: unknown): boolean {
+  if (!data || typeof data !== 'object') return false;
+  for (const v of Object.values(data as Record<string, unknown>)) {
+    if (Array.isArray(v)) { if (v.length > 0) return true; continue; }
+    if (v !== null && typeof v === 'object') {
+      for (const inner of Object.values(v as Record<string, unknown>)) {
+        if (typeof inner === 'boolean' ? inner : String(inner ?? '').trim() !== '') return true;
+      }
+      continue;
+    }
+    if (String(v ?? '').trim() !== '') return true;
+  }
+  return false;
+}
 // Flat required fields of this form (HTML `required`), with their labels, for the partial's
 // missing list. The mailing block is required only when mailingSameAsPhysical is not Yes.
 const REQUIRED_FLAT: [keyof FormState, string][] = [
@@ -549,9 +571,10 @@ export default function QuotePageForm() {
   }, [form]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Restore the saved draft: "continue where you left off". Sensitive keys were never saved.
+  // An all-empty draft (stored before the v2 guard) never brings the prompt back.
   useEffect(() => {
     const d = loadQuoteDraft();
-    if (d && d.data && typeof d.data === 'object') {
+    if (d && d.data && typeof d.data === 'object' && draftHasRealAnswer(d.data)) {
       setResume(d);
       setResumeOpen(true);
       return;
@@ -559,10 +582,12 @@ export default function QuotePageForm() {
     hydrated.current = true;
   }, []);
   // Autosave on every change; FEIN is stripped before anything reaches storage.
+  // v2: a draft with no real answer is never stored (empty-progress keystrokes do not count).
   useEffect(() => {
     if (!hydrated.current || submitted) return;
     const copy: Record<string, unknown> = { ...(form as unknown as Record<string, unknown>) };
     for (const k of SENSITIVE_KEYS) delete copy[k];
+    if (!draftHasRealAnswer(copy)) return;
     saveQuoteDraft(copy);
   }, [form, submitted]); // eslint-disable-line react-hooks/exhaustive-deps
 
