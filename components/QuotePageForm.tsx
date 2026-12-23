@@ -520,6 +520,22 @@ export default function QuotePageForm() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [feinRestoreNote, setFeinRestoreNote] = useState(false); // FEIN was never saved: type it again
   const hydrated = useRef(false); // autosave stays off until the restore decision was made
+  // FIX 1 (josh-sms mail 2026-12-23-061): a result that opens just below the screen edge is
+  // never seen. After a result appears, bring ONLY the pressed button's result into view -
+  // block nearest (a visible box is not moved); scroll margins live on the result divs.
+  // Honors prefers-reduced-motion (auto instead of smooth).
+  const partialResultRef = useRef<HTMLDivElement | null>(null);
+  const partialResultBottomRef = useRef<HTMLDivElement | null>(null);
+  const pressedPartial = useRef<'top' | 'bottom' | null>(null);
+  useEffect(() => {
+    if (!partialResult) return;
+    let behavior: ScrollBehavior = 'smooth';
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) behavior = 'auto';
+    } catch { /* keep smooth */ }
+    const el = pressedPartial.current === 'bottom' ? partialResultBottomRef.current : partialResultRef.current;
+    el?.scrollIntoView({ block: 'nearest', behavior });
+  }, [partialResult]);
 
   // Any answer change re-arms a Sent button and dismisses the restore prompt
   // (typing = keeping what is on screen, so the visitor's choice is respected).
@@ -1052,16 +1068,18 @@ export default function QuotePageForm() {
               type="button"
               data-testid="send-partial"
               disabled={partialBtn === 'sending'}
-              onClick={() => void sendPartial()}
+              onClick={() => { pressedPartial.current = 'top'; void sendPartial(); }}
               className="w-full min-h-[44px] py-3 px-6 rounded-full border-2 border-accent/60 hover:border-accent text-text font-label font-bold text-sm transition-colors"
             >
               {partialBtn === 'sending' ? 'Sending…' : partialBtn === 'sent' ? 'Sent' : 'Send what I have so far'}
             </button>
             {partialResult && (
               <div
+                ref={partialResultRef}
+                style={{ scrollMarginTop: '96px', scrollMarginBottom: '120px' }}
                 role={partialResult.ok ? 'status' : 'alert'}
                 data-testid="partial-result"
-                className={`mt-3 text-sm px-4 py-3 rounded-lg border ${partialResult.ok ? 'border-accent/40 text-text' : 'border-red-500 text-red-400'}`}
+                className={`mt-3 text-sm px-4 py-3 rounded-lg border ${partialResult.ok ? 'border-accent/40 text-text' : 'border-red-600 text-red-600'}`}
               >
                 {partialResult.text}
               </div>
@@ -1902,16 +1920,18 @@ export default function QuotePageForm() {
               type="button"
               data-testid="send-partial-bottom"
               disabled={partialBtn === 'sending'}
-              onClick={() => void sendPartial()}
+              onClick={() => { pressedPartial.current = 'bottom'; void sendPartial(); }}
               className="w-full min-h-[44px] py-3 px-6 rounded-full border-2 border-accent/60 hover:border-accent text-text font-label font-bold text-sm transition-colors"
             >
               {partialBtn === 'sending' ? 'Sending…' : partialBtn === 'sent' ? 'Sent' : 'Send what I have so far'}
             </button>
             {partialResult && (
               <div
+                ref={partialResultBottomRef}
+                style={{ scrollMarginTop: '96px', scrollMarginBottom: '120px' }}
                 role={partialResult.ok ? 'status' : 'alert'}
                 data-testid="partial-result-bottom"
-                className={`mt-3 text-sm px-4 py-3 rounded-lg border ${partialResult.ok ? 'border-accent/40 text-text' : 'border-red-500 text-red-400'}`}
+                className={`mt-3 text-sm px-4 py-3 rounded-lg border ${partialResult.ok ? 'border-accent/40 text-text' : 'border-red-600 text-red-600'}`}
               >
                 {partialResult.text}
               </div>
