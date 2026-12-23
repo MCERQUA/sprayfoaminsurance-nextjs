@@ -1,8 +1,46 @@
 'use client';
 
-import { useState, ChangeEvent, FormEvent } from 'react';
+import { useState, useEffect, useRef, ChangeEvent, FormEvent } from 'react';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import FormCard from '@/components/FormCard';
+import { loadQuoteDraft, saveQuoteDraft, clearQuoteDraft, type QuoteDraft } from '@/lib/quoteDraft';
+import { PARTIAL_MESSAGE, statusFields } from '@/lib/quotePartial';
+
+// ---- partial-save rollout (host mail 2026-12-23-036, josh-sms mails 038/042/044) ----
+// Sensitive keys: never saved to the device draft, never sent in a partial (host rule).
+const SENSITIVE_KEYS = ['fein'];
+// Flat required fields of this form (HTML `required`), with their labels, for the partial's
+// missing list. The mailing block is required only when mailingSameAsPhysical is not Yes.
+const REQUIRED_FLAT: [keyof FormState, string][] = [
+  ['businessName', 'Business Name'],
+  ['entityType', 'Business Entity'],
+  ['name', 'Full Name'],
+  ['email', 'Email Address'],
+  ['phone', 'Phone Number'],
+  ['address', 'Street Address'],
+  ['city', 'City'],
+  ['state', 'State'],
+  ['zip', 'ZIP Code'],
+  ['county', 'County'],
+];
+const REQUIRED_MAILING: [keyof FormState, string][] = [
+  ['mailingAddress', 'Mailing Address'],
+  ['mailingCity', 'Mailing City'],
+  ['mailingState', 'Mailing State'],
+  ['mailingZip', 'Mailing ZIP'],
+];
+// Radio groups are required once rendered (radioGroup marks every option required).
+const RADIO_REQUIRED: [keyof FormState, string][] = [
+  ['mailingSameAsPhysical', 'Mailing address same as physical?'],
+  ['usesSubcontractors', 'Do you use subcontractors?'],
+  ['currentlyInsured', 'Currently insured?'],
+  ['lossesLast3Years', 'Losses in the last 3 years?'],
+  ['additionalInsuredNeeded', 'Additional insured needed?'],
+  ['gl_amount', 'GL limit'],
+  ['wc_amount', 'Workers comp limit'],
+  ['auto_amount', 'Auto limit'],
+  ['surety_amount', 'Surety amount'],
+];
 
 // Delivered via Netlify Forms (form registered in public/__forms.html as
 // "quote-detailed"). Netlify's submission-created function
@@ -472,6 +510,113 @@ export default function QuotePageForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
   const [clientError, setClientError] = useState('');
+  // Partial-send + on-device draft (partial-save rollout): the visitor can send what they
+  // have (a name plus a phone or an email) and answers are saved on this device as they go,
+  // expiring after 30 days and cleared after a full submit. The result shows directly under
+  // the pressed button, never at the far end of the page (josh-sms mail 2026-12-23-044).
+  const [partialBtn, setPartialBtn] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [partialResult, setPartialResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [resume, setResume] = useState<QuoteDraft | null>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [feinRestoreNote, setFeinRestoreNote] = useState(false); // FEIN was never saved: type it again
+  const hydrated = useRef(false); // autosave stays off until the restore decision was made
+
+  // Any answer change re-arms a Sent button and dismisses the restore prompt
+  // (typing = keeping what is on screen, so the visitor's choice is respected).
+  useEffect(() => {
+    setPartialBtn((s) => (s === 'sent' ? 'idle' : s));
+    if (resumeOpen) {
+      setResumeOpen(false);
+      setResume(null);
+      hydrated.current = true;
+    }
+  }, [form]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Restore the saved draft: "continue where you left off". Sensitive keys were never saved.
+  useEffect(() => {
+    const d = loadQuoteDraft();
+    if (d && d.data && typeof d.data === 'object') {
+      setResume(d);
+      setResumeOpen(true);
+      return;
+    }
+    hydrated.current = true;
+  }, []);
+  // Autosave on every change; FEIN is stripped before anything reaches storage.
+  useEffect(() => {
+    if (!hydrated.current || submitted) return;
+    const copy: Record<string, unknown> = { ...(form as unknown as Record<string, unknown>) };
+    for (const k of SENSITIVE_KEYS) delete copy[k];
+    saveQuoteDraft(copy);
+  }, [form, submitted]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const continueDraft = () => {
+    if (resume && resume.data && typeof resume.data === 'object') {
+      setForm((prev) => {
+        const next = { ...prev } as Record<string, unknown>;
+        const inc = resume.data as Record<string, unknown>;
+        for (const [k, val] of Object.entries(inc)) {
+          if (SENSITIVE_KEYS.includes(k)) continue; // never restored — must be typed again
+          if (k in prev) next[k] = val;
+        }
+        return next as unknown as typeof prev;
+      });
+      setFeinRestoreNote(true);
+    }
+    setResumeOpen(false);
+    setResume(null);
+    hydrated.current = true;
+  };
+  const startOver = () => {
+    clearQuoteDraft();
+    setResumeOpen(false);
+    setResume(null);
+    hydrated.current = true;
+  };
+
+  // The partial's missing list: every flat required field still empty, every unanswered radio
+  // group and Yes/No question, every Yes-triggered follow-up, plus the mailing block when it
+  // applies. A typed FEIN is flagged for Josh instead of silently vanishing (mail 042).
+  const missingLabels = (): string[] => {
+    const out: string[] = [];
+    const empty = (k: keyof FormState) => {
+      const v = (form as unknown as Record<string, unknown>)[k as string];
+      return Array.isArray(v) ? v.length === 0 : String(v ?? '').trim() === '';
+    };
+    for (const [k, label] of REQUIRED_FLAT) if (empty(k)) out.push(label);
+    if (form.mailingSameAsPhysical !== 'Yes') {
+      for (const [k, label] of REQUIRED_MAILING) if (empty(k)) out.push(label);
+    }
+    for (const [k, label] of RADIO_REQUIRED) if (empty(k)) out.push(label);
+    for (const q of YES_NO_QUESTIONS) if ((form.yn[q.key] ?? '') === '') out.push(q.label);
+    for (const key of Object.keys(FOLLOWUP_MAP)) {
+      if (form.yn[key] === 'Yes' && (form.ynExplain[key] ?? '').trim() === '') out.push(`Explanation for: ${key}`);
+    }
+    for (const [qKey, fields] of Object.entries(GENERAL_DETAIL_MAP)) {
+      if (form.yn[qKey] === 'Yes') {
+        for (const f of fields) {
+          if ((form.generalDetails[`${qKey}__${f.key}`] ?? '').trim() === '') out.push(f.label);
+        }
+      }
+    }
+    if (form.yn.safetyProgramsExist === 'Yes' && form.safetyProgramElements.length === 0) out.push('Select at least one safety program element.');
+    if (form.yn.rentOrLoanEquipment === 'Yes' && form.rentEquipmentTypes.length === 0) out.push('Select the type of equipment rented or loaned.');
+    if (form.yn.swimmingPool === 'Yes' && form.poolSafetyFeatures.length === 0) out.push('Select at least one pool safety feature.');
+    if ((form.fein ?? '').trim() !== '') out.push('FEIN (entered, not included in a partial)');
+    return out;
+  };
+
+  // Partial gate: a name plus a phone or an email (contact is already the first block here).
+  const nameGiven = (form.name ?? '').trim() !== '';
+  const contactTyped = (form.phone ?? '').trim() !== '' || (form.email ?? '').trim() !== '';
+  const emailInvalid = (form.email ?? '').trim() !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((form.email ?? '').trim());
+  const canPartialSend = nameGiven && contactTyped && !emailInvalid && !submitted;
+  const hasAnyAnswer = (Object.keys(form) as (keyof FormState)[]).some((k) => {
+    const v = (form as unknown as Record<string, unknown>)[k as string];
+    if (Array.isArray(v)) return v.length > 0;
+    if (v !== null && typeof v === 'object') return false; // nested maps are not answers
+    return String(v ?? '').trim() !== '';
+  });
 
   function handleField(
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
@@ -550,40 +695,8 @@ export default function QuotePageForm() {
     setSubmitting(true);
     setError(false);
 
-    const body = new URLSearchParams();
-    body.append('form-name', 'quote-detailed');
-    // Flat string fields: every FormState key except the nested/array ones,
-    // which are flattened separately below with their own flat field names
-    // (Netlify Forms — and public/__forms.html's static detection — need one
-    // flat name per field, not a nested object).
-    const NESTED_KEYS = new Set(['yn', 'ynExplain', 'generalDetails', 'safetyProgramElements', 'poolSafetyFeatures', 'rentEquipmentTypes']);
-    (Object.keys(form) as (keyof FormState)[])
-      .filter((k) => !NESTED_KEYS.has(k as string))
-      .forEach((k) => body.append(k, form[k] as string));
-
-    if (form.mailingSameAsPhysical === 'Yes') {
-      body.set('mailingAddress', form.address);
-      body.set('mailingCity', form.city);
-      body.set('mailingState', form.state);
-      body.set('mailingZip', form.zip);
-    }
-
-    YES_NO_QUESTIONS.forEach((q) => body.append(`yn_${q.key}`, form.yn[q.key] ?? ''));
-    Object.keys(FOLLOWUP_MAP).forEach((key) =>
-      body.append(`ynExplain_${key}`, form.ynExplain[key] ?? ''),
-    );
-    Object.entries(GENERAL_DETAIL_MAP).forEach(([qKey, fields]) => {
-      fields.forEach((f) => {
-        const compositeKey = `${qKey}__${f.key}`;
-        body.append(`general_${compositeKey}`, form.generalDetails[compositeKey] ?? '');
-      });
-    });
-    body.append('safetyProgramElements', form.safetyProgramElements.join(', '));
-    body.append('poolSafetyFeatures', form.poolSafetyFeatures.join(', '));
-    body.append('rentEquipmentTypes', form.rentEquipmentTypes.join(', '));
-
-    body.append('form_type', 'quote-request');
-    body.append('source_site', 'sprayfoaminsurance');
+    const body = buildBody(form);
+    for (const [k, v] of statusFields('complete', [])) body.append(k, v);
 
     try {
       const res = await fetch('/__forms.html', {
@@ -592,12 +705,78 @@ export default function QuotePageForm() {
         body: body.toString(),
       });
       if (!res.ok) throw new Error(`Submit failed: ${res.status}`);
+      clearQuoteDraft(); // a full submit clears the saved draft
       setSubmitted(true);
     } catch {
       setError(true);
     } finally {
       setSubmitting(false);
     }
+  }
+
+  // "Send what I have so far": the SAME body as a full submit (host proof bar), with the two
+  // _info fields appended LAST and sensitive values (FEIN here) forcibly blanked. A partial
+  // keeps every answer and the draft, so the visitor can finish and send again. The result
+  // shows directly under the pressed button (044 pt 1) and the button runs its own
+  // Sending... / Sent states (044 pt 2).
+  async function sendPartial() {
+    setPartialBtn('sending');
+    setPartialResult(null);
+    try {
+      const blanked: FormState = { ...form, fein: '' };
+      const body = buildBody(blanked);
+      for (const [k, v] of statusFields('partial', missingLabels())) body.append(k, v);
+      const res = await fetch('/__forms.html', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      });
+      if (!res.ok) throw new Error(`Submit failed: ${res.status}`);
+      setClientError(''); // a partial must not leave stale errors on screen (044 pt 3)
+      setPartialResult({ ok: true, text: PARTIAL_MESSAGE });
+      setPartialBtn('sent');
+    } catch {
+      setPartialResult({ ok: false, text: 'Something went wrong sending what you have. Please call 844-967-5247 and we will take your details by phone.' });
+      setPartialBtn('idle');
+    }
+  }
+
+  // The payload builder shared by the full submit and the partial (same field set, same
+  // endpoint). Flat string fields: every FormState key except the nested/array ones,
+  // which are flattened below with their own flat field names (Netlify Forms — and
+  // public/__forms.html's static detection — need one flat name per field).
+  function buildBody(d: FormState): URLSearchParams {
+    const body = new URLSearchParams();
+    body.append('form-name', 'quote-detailed');
+    const NESTED_KEYS = new Set(['yn', 'ynExplain', 'generalDetails', 'safetyProgramElements', 'poolSafetyFeatures', 'rentEquipmentTypes']);
+    (Object.keys(d) as (keyof FormState)[])
+      .filter((k) => !NESTED_KEYS.has(k as string))
+      .forEach((k) => body.append(k, d[k] as string));
+
+    if (d.mailingSameAsPhysical === 'Yes') {
+      body.set('mailingAddress', d.address);
+      body.set('mailingCity', d.city);
+      body.set('mailingState', d.state);
+      body.set('mailingZip', d.zip);
+    }
+
+    YES_NO_QUESTIONS.forEach((q) => body.append(`yn_${q.key}`, d.yn[q.key] ?? ''));
+    Object.keys(FOLLOWUP_MAP).forEach((key) =>
+      body.append(`ynExplain_${key}`, d.ynExplain[key] ?? ''),
+    );
+    Object.entries(GENERAL_DETAIL_MAP).forEach(([qKey, fields]) => {
+      fields.forEach((f) => {
+        const compositeKey = `${qKey}__${f.key}`;
+        body.append(`general_${compositeKey}`, d.generalDetails[compositeKey] ?? '');
+      });
+    });
+    body.append('safetyProgramElements', d.safetyProgramElements.join(', '));
+    body.append('poolSafetyFeatures', d.poolSafetyFeatures.join(', '));
+    body.append('rentEquipmentTypes', d.rentEquipmentTypes.join(', '));
+
+    body.append('form_type', 'quote-request');
+    body.append('source_site', 'sprayfoaminsurance');
+    return body;
   }
 
   if (submitted) {
@@ -776,6 +955,27 @@ export default function QuotePageForm() {
           </label>
         </p>
 
+        {resumeOpen && resume && (
+          <div role="status" data-testid="resume-prompt" className="mb-5 px-4 py-3 rounded-lg border border-accent/40 text-sm">
+            <p className="text-text font-semibold">Continue where you left off?</p>
+            <p className="text-muted mt-1">Your answers from {new Date(resume.savedAt).toLocaleDateString()} are still on this device. The FEIN is never saved — type it again if you had entered one.</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <button type="button" data-testid="resume-continue" onClick={continueDraft} className="px-4 py-2 rounded-full border-2 border-accent/60 hover:border-accent text-text font-label font-bold text-sm">
+                Continue where I left off
+              </button>
+              <button type="button" data-testid="resume-start-over" onClick={startOver} className="px-4 py-2 rounded-full border border-muted/40 text-muted font-label font-bold text-sm">
+                Start over
+              </button>
+            </div>
+          </div>
+        )}
+
+        {!canPartialSend && hasAnyAnswer && !submitted && (
+          <p className="mb-5 text-sm text-muted" data-testid="partial-blocked-note">
+            Add your name and a phone number or email, and you can send what you have so far.
+          </p>
+        )}
+
         <p className="mb-5 text-sm text-text font-semibold">
           This is a complete, end-to-end quote request. We need all of the information below to prepare your quote. Please complete every field.
         </p>
@@ -842,6 +1042,32 @@ export default function QuotePageForm() {
             />
           </div>
         </div>
+
+        {/* The plain second button, right after the contact block: a phone user sees it without
+            reaching the end (josh-sms mail 2026-12-23-042 - in flow, not floating). The result
+            shows directly under THIS button, success and failure (044 pt 1). */}
+        {canPartialSend && (
+          <div data-testid="partial-after-contact" className="my-6">
+            <button
+              type="button"
+              data-testid="send-partial"
+              disabled={partialBtn === 'sending'}
+              onClick={() => void sendPartial()}
+              className="w-full min-h-[44px] py-3 px-6 rounded-full border-2 border-accent/60 hover:border-accent text-text font-label font-bold text-sm transition-colors"
+            >
+              {partialBtn === 'sending' ? 'Sending…' : partialBtn === 'sent' ? 'Sent' : 'Send what I have so far'}
+            </button>
+            {partialResult && (
+              <div
+                role={partialResult.ok ? 'status' : 'alert'}
+                data-testid="partial-result"
+                className={`mt-3 text-sm px-4 py-3 rounded-lg border ${partialResult.ok ? 'border-accent/40 text-text' : 'border-red-500 text-red-400'}`}
+              >
+                {partialResult.text}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="mb-4">
           <label htmlFor="qp-address" className={labelBase}>Street Address *</label>
@@ -973,6 +1199,13 @@ export default function QuotePageForm() {
             }}
             className={inputBase}
           />
+          {/* josh-sms mail 2026-12-23-042: after a restore, say by the field that the FEIN
+              was never saved and has to be typed again. */}
+          {feinRestoreNote && !(form.fein ?? '').trim() && (
+            <p className="mt-1 text-xs text-muted" data-testid="fein-restore-note">
+              For your security the FEIN is not saved on this device — please type it again.
+            </p>
+          )}
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
@@ -1661,6 +1894,30 @@ export default function QuotePageForm() {
             className={inputBase + ' resize-none'}
           />
         </div>
+
+        {/* ...and again at the bottom, in flow above the submit (josh-sms mail 2026-12-23-042). */}
+        {canPartialSend && (
+          <div data-testid="partial-bottom" className="mb-5">
+            <button
+              type="button"
+              data-testid="send-partial-bottom"
+              disabled={partialBtn === 'sending'}
+              onClick={() => void sendPartial()}
+              className="w-full min-h-[44px] py-3 px-6 rounded-full border-2 border-accent/60 hover:border-accent text-text font-label font-bold text-sm transition-colors"
+            >
+              {partialBtn === 'sending' ? 'Sending…' : partialBtn === 'sent' ? 'Sent' : 'Send what I have so far'}
+            </button>
+            {partialResult && (
+              <div
+                role={partialResult.ok ? 'status' : 'alert'}
+                data-testid="partial-result-bottom"
+                className={`mt-3 text-sm px-4 py-3 rounded-lg border ${partialResult.ok ? 'border-accent/40 text-text' : 'border-red-500 text-red-400'}`}
+              >
+                {partialResult.text}
+              </div>
+            )}
+          </div>
+        )}
 
         <button
           type="submit"
